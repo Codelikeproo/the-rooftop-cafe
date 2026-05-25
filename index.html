@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Roof Top Cafe — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --cream: #f9f4ec;
+    --warm-white: #fdfaf5;
+    --espresso: #2b1a0e;
+    --mocha: #5c3d2e;
+    --copper: #b87333;
+    --gold: #c9a84c;
+    --sage: #7a8c6e;
+    --blush: #e8d5c4;
+    --text: #2b1a0e;
+    --muted: #8a7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background-color: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--espresso);
+    color: var(--cream);
+    text-align: center;
+    padding: 48px 24px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── LOGO ── */
+  .logo-wrapper {
+    margin-bottom: 22px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    border-radius: 12px;
+    transition: opacity .2s;
+  }
+  body.edit-mode .logo-wrapper {
+    cursor: pointer;
+    outline: 2px dashed rgba(201,168,76,.5);
+    outline-offset: 8px;
+    border-radius: 4px;
+  }
+  body.edit-mode .logo-wrapper:hover { opacity: .8; }
+  #cafe-logo {
+    max-height: 90px;
+    max-width: 220px;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+  .logo-placeholder {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: rgba(201,168,76,.15);
+    border: 1.5px solid rgba(201,168,76,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+  }
+  .logo-edit-hint {
+    display: none;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: .85;
+  }
+  body.edit-mode .logo-edit-hint { display: block; }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 120%, rgba(185,115,51,.35) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 9vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-tagline {
+    margin-top: 16px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--blush);
+    opacity: .75;
+  }
+  .hero-divider {
+    width: 60px;
+    height: 1px;
+    background: var(--gold);
+    margin: 28px auto 0;
+    opacity: .6;
+  }
+
+  /* ── TOOLBAR ── */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 28px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--blush);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(43,26,14,.07);
+  }
+  .toolbar-left {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .btn-primary {
+    background: var(--espresso);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: var(--mocha); }
+  .btn-outline {
+    background: transparent;
+    color: var(--espresso);
+    border: 1.5px solid var(--espresso);
+  }
+  .btn-outline:hover { background: var(--blush); }
+  .btn-gold {
+    background: var(--gold);
+    color: var(--espresso);
+  }
+  .btn-gold:hover { background: var(--copper); color: #fff; }
+  .btn-danger {
+    background: #c0392b;
+    color: #fff;
+    padding: 6px 12px;
+    font-size: 11px;
+  }
+  .btn-danger:hover { background: #a93226; }
+  .edit-badge {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--copper);
+    font-weight: 500;
+  }
+  .edit-badge .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--copper);
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:.5; transform:scale(.8); }
+  }
+
+  /* ── NAV PILLS ── */
+  .category-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 18px 28px;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--blush);
+    scrollbar-width: none;
+  }
+  .category-nav::-webkit-scrollbar { display:none; }
+  .pill {
+    flex-shrink: 0;
+    padding: 7px 18px;
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--blush);
+    background: transparent;
+    color: var(--muted);
+    transition: all .2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .pill:hover { border-color: var(--copper); color: var(--espresso); }
+  .pill.active { background: var(--espresso); border-color: var(--espresso); color: var(--cream); }
+
+  /* ── MAIN CONTENT ── */
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* ── SECTION ── */
+  .menu-section {
+    margin-bottom: 56px;
+    animation: fadeUp .4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--blush);
+  }
+  .section-title-wrap { display: flex; align-items: center; gap: 14px; }
+  .section-icon { font-size: 24px; }
+  .section-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 400;
+    letter-spacing: -.3px;
+  }
+  .section-name[contenteditable="true"] {
+    outline: none;
+    border-bottom: 2px dashed var(--gold);
+    padding-bottom: 2px;
+  }
+  .section-actions { display: flex; gap: 8px; }
+
+  /* ── MENU GRID ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── ITEM CARD ── */
+  .item-card {
+    background: var(--warm-white);
+    border: 1px solid var(--blush);
+    border-radius: 10px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: box-shadow .2s, transform .2s;
+    position: relative;
+  }
+  .item-card:hover { box-shadow: 0 6px 24px rgba(43,26,14,.09); transform: translateY(-2px); }
+  .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .item-name[contenteditable="true"] {
+    outline: none;
+    border-bottom: 1.5px dashed var(--gold);
+  }
+  .item-price {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--copper);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .price-symbol { font-size: .85rem; margin-top: 1px; }
+  .price-value {
+    outline: none;
+    min-width: 40px;
+    text-align: right;
+  }
+  .price-value[contenteditable="true"] { border-bottom: 1.5px dashed var(--gold); }
+  .item-desc {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .item-desc[contenteditable="true"] { outline: none; border-bottom: 1.5px dashed var(--blush); }
+  .item-footer { display: flex; justify-content: flex-end; margin-top: 6px; }
+  .delete-item-btn { display: none; }
+
+  /* ── ADD SECTION CARD ── */
+  .add-section-card {
+    display: none;
+    border: 2px dashed var(--blush);
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+    transition: all .2s;
+    margin-bottom: 32px;
+  }
+  .add-section-card:hover { border-color: var(--copper); color: var(--copper); }
+  .add-item-card {
+    display: none;
+    border: 2px dashed var(--blush);
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+    transition: all .2s;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 90px;
+  }
+  .add-item-card:hover { border-color: var(--copper); color: var(--copper); }
+
+  /* ── QR MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(43,26,14,.55);
+    backdrop-filter: blur(6px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 40px 36px;
+    text-align: center;
+    max-width: 360px;
+    width: 90%;
+    box-shadow: 0 24px 80px rgba(43,26,14,.25);
+    animation: modalIn .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes modalIn {
+    from { opacity:0; transform:scale(.88); }
+    to   { opacity:1; transform:scale(1); }
+  }
+  .modal h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    margin-bottom: 6px;
+  }
+  .modal p { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
+  #qr-container {
+    display: inline-flex;
+    padding: 16px;
+    background: #fff;
+    border-radius: 10px;
+    border: 1px solid var(--blush);
+    margin-bottom: 20px;
+  }
+  .modal-url {
+    font-size: 11px;
+    color: var(--muted);
+    word-break: break-all;
+    margin-bottom: 20px;
+    padding: 8px 12px;
+    background: var(--cream);
+    border-radius: 6px;
+  }
+  .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .modal-close {
+    position: absolute;
+    top: 14px; right: 18px;
+    background: none; border: none;
+    font-size: 22px; cursor: pointer;
+    color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--blush);
+    background: var(--warm-white);
+  }
+  footer strong { color: var(--espresso); font-weight: 500; }
+
+  /* ── EDIT MODE ── */
+  body.edit-mode .delete-item-btn { display: flex; }
+  body.edit-mode .add-item-card { display: flex; }
+  body.edit-mode .add-section-card { display: block; }
+  body.edit-mode .edit-badge { display: flex; }
+  body.edit-mode #toggle-edit { background: var(--sage); }
+  body.edit-mode #toggle-edit::before { content: '✓ '; }
+
+  @media (max-width: 520px) {
+    .toolbar { padding: 12px 16px; }
+    .content { padding: 28px 16px 60px; }
+    .category-nav { padding: 14px 16px; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="logo-wrapper" id="logo-wrapper" onclick="handleLogoClick()" title="">
+    <img id="cafe-logo" src="" alt="Cafe Logo" style="display:none">
+    <div class="logo-placeholder" id="logo-placeholder">☕</div>
+    <span class="logo-edit-hint">Click to change logo</span>
+  </div>
+  <input type="file" id="logo-input" accept="image/*" style="display:none" onchange="handleLogoUpload(event)">
+  <div class="hero-eyebrow">est. 2026 · Open Daily</div>
+  <h1>The Roof Top <em>Cafe</em></h1>
+  <p class="hero-tagline">Sky-high flavours · Fresh & handcrafted</p>
+  <div class="hero-divider"></div>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <div class="toolbar-left">
+    <div id="owner-controls" style="display:none;align-items:center;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-outline" id="toggle-edit" onclick="toggleEdit()">✎ Edit Menu</button>
+      <button class="btn btn-primary" onclick="saveMenu()">💾 Save</button>
+      <span class="edit-badge"><span class="dot"></span>Editing Mode</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button class="btn btn-gold" onclick="openQR()">⊞ Get QR Code</button>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<div class="category-nav" id="category-nav">
+  <button class="pill active" onclick="filterSection('all', this)">All</button>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="menu-content"></div>
+
+<!-- ADD SECTION -->
+<div class="content" style="padding-top:0">
+  <div class="add-section-card" id="add-section-btn" onclick="addSection()">
+    ＋ Add New Section (e.g. Desserts, Juices…)
+  </div>
+</div>
+
+<!-- QR MODAL -->
+<div class="modal-overlay" id="qr-modal">
+  <div class="modal" style="position:relative">
+    <button class="modal-close" onclick="closeQR()">×</button>
+    <h2>Your Menu QR Code</h2>
+    <p>Print this and place it on your tables. Customers scan → menu opens instantly.</p>
+    <div id="qr-container"></div>
+    <div class="modal-url" id="qr-url-label"></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="downloadQR()">⬇ Download PNG</button>
+      <button class="btn btn-outline" onclick="closeQR()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>The Roof Top Cafe</strong> &nbsp;·&nbsp; All prices include taxes &nbsp;·&nbsp; Menu subject to change
+  <br><br>
+  <span id="owner-login-trigger" onclick="openOwnerLogin()" title="Owner login" style="cursor:pointer;opacity:0.18;font-size:13px;user-select:none;transition:opacity .2s" onmouseover="this.style.opacity='.55'" onmouseout="this.style.opacity='.18'">🔒</span>
+  <span id="owner-logout-btn" style="display:none;margin-left:8px">
+    <button onclick="ownerLogout()" style="background:none;border:1px solid var(--blush);border-radius:4px;padding:4px 12px;font-size:11px;color:var(--muted);cursor:pointer;font-family:'DM Sans',sans-serif">🔓 Owner Logout</button>
+  </span>
+</footer>
+
+<!-- OWNER LOGIN MODAL -->
+<div class="modal-overlay" id="owner-login-modal">
+  <div class="modal" style="position:relative;max-width:340px">
+    <button class="modal-close" onclick="closeOwnerLogin()">×</button>
+    <div style="font-size:32px;margin-bottom:12px">🔒</div>
+    <h2 style="margin-bottom:6px">Owner Access</h2>
+    <p style="margin-bottom:24px">Enter your password to unlock menu editing.</p>
+    <input
+      type="password"
+      id="owner-password-input"
+      placeholder="Password"
+      onkeydown="if(event.key==='Enter')checkOwnerPassword()"
+      style="width:100%;padding:11px 14px;border:1.5px solid var(--blush);border-radius:6px;font-size:14px;font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--espresso);outline:none;margin-bottom:10px;box-sizing:border-box"
+    >
+    <div id="owner-login-error" style="display:none;color:#c0392b;font-size:12px;margin-bottom:10px">Incorrect password. Please try again.</div>
+    <div class="modal-actions" style="flex-direction:column;gap:8px">
+      <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="checkOwnerPassword()">Unlock</button>
+      <button class="btn btn-outline" style="width:100%;justify-content:center" onclick="closeOwnerLogin()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DEFAULT MENU DATA ────────────────────────────────────────────────────────
+const DEFAULT_MENU = [
+  {
+    id: 's1', icon: '☕', name: 'Beverages',
+    items: [
+      { id: 'i1', name: 'Espresso', price: '80', desc: 'Rich single-origin shot, served short' },
+      { id: 'i2', name: 'Cappuccino', price: '140', desc: 'Velvety steamed milk with espresso foam' },
+      { id: 'i3', name: 'Cold Brew', price: '160', desc: '18-hour slow-steeped, served over ice' },
+      { id: 'i4', name: 'Matcha Latte', price: '180', desc: 'Ceremonial grade matcha with oat milk' },
+      { id: 'i5', name: 'Fresh Lime Soda', price: '100', desc: 'Sparkling water, lime & a pinch of salt' },
+      { id: 'i6', name: 'Mango Smoothie', price: '150', desc: 'Chilled Alphonso mango with yogurt' },
+    ]
+  },
+  {
+    id: 's2', icon: '🍕', name: 'Pizzas',
+    items: [
+      { id: 'i7', name: 'Margherita', price: '320', desc: 'San Marzano tomato, buffalo mozzarella, fresh basil' },
+      { id: 'i8', name: 'Rooftop Special', price: '420', desc: 'Pepperoni, jalapeño, caramelised onion, smoked cheese' },
+      { id: 'i9', name: 'Garden Fresh', price: '380', desc: 'Zucchini, bell pepper, mushroom, pesto base' },
+      { id: 'i10', name: 'BBQ Chicken', price: '440', desc: 'Pulled chicken, red onion, BBQ drizzle, cheddar' },
+    ]
+  },
+  {
+    id: 's3', icon: '🍔', name: 'Burgers',
+    items: [
+      { id: 'i11', name: 'Classic Smash', price: '280', desc: 'Double smash patty, American cheese, house sauce' },
+      { id: 'i12', name: 'Crispy Chicken', price: '300', desc: 'Buttermilk fried chicken, slaw, sriracha mayo' },
+      { id: 'i13', name: 'The Mushroom Melt', price: '270', desc: 'Sautéed mushrooms, Swiss cheese, truffle aioli' },
+      { id: 'i14', name: 'Veggie Patty', price: '240', desc: 'Chickpea & beetroot patty, hummus, pickled veg' },
+    ]
+  },
+  {
+    id: 's4', icon: '🥐', name: 'Snacks',
+    items: [
+      { id: 'i15', name: 'Loaded Fries', price: '180', desc: 'Crispy fries, cheddar sauce, jalapeños, chives' },
+      { id: 'i16', name: 'Bruschetta', price: '160', desc: 'Toasted sourdough, tomato salsa, garlic oil' },
+      { id: 'i17', name: 'Nachos Platter', price: '220', desc: 'Tortilla chips, guacamole, sour cream, salsa' },
+      { id: 'i18', name: 'Chicken Wings', price: '280', desc: '6 pcs buffalo wings with ranch dip' },
+    ]
+  },
+  {
+    id: 's5', icon: '🍰', name: 'Desserts',
+    items: [
+      { id: 'i19', name: 'Belgian Waffle', price: '200', desc: 'Warm waffle, maple syrup, whipped cream, berries' },
+      { id: 'i20', name: 'Brownie Sundae', price: '220', desc: 'Fudge brownie, vanilla ice cream, hot chocolate sauce' },
+      { id: 'i21', name: 'Cheesecake', price: '240', desc: 'Classic New York style with berry coulis' },
+    ]
+  },
+];
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let menuData = [];
+let editMode = false;
+let idCounter = 1000;
+
+function uid() { return 'x' + (++idCounter); }
+
+// ─── LOAD ─────────────────────────────────────────────────────────────────────
+function loadMenu() {
+  try {
+    const saved = localStorage.getItem('rooftopCafeMenu');
+    menuData = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_MENU));
+  } catch(e) {
+    menuData = JSON.parse(JSON.stringify(DEFAULT_MENU));
+  }
+  render();
+}
+
+function saveMenu() {
+  // Sync DOM edits back to data
+  syncFromDOM();
+  localStorage.setItem('rooftopCafeMenu', JSON.stringify(menuData));
+  const btn = document.getElementById('toggle-edit');
+  btn.textContent = '✎ Edit Menu';
+  document.body.classList.remove('edit-mode');
+  editMode = false;
+  showToast('✓ Menu saved successfully!');
+}
+
+// ─── SYNC DOM → DATA ──────────────────────────────────────────────────────────
+function syncFromDOM() {
+  menuData.forEach(section => {
+    const sec = document.getElementById('section-' + section.id);
+    if (!sec) return;
+    const nameEl = sec.querySelector('.section-name');
+    if (nameEl) section.name = nameEl.innerText.trim();
+    section.items.forEach(item => {
+      const card = document.getElementById('card-' + item.id);
+      if (!card) return;
+      const n = card.querySelector('.item-name');
+      const p = card.querySelector('.price-value');
+      const d = card.querySelector('.item-desc');
+      if (n) item.name = n.innerText.trim();
+      if (p) item.price = p.innerText.trim();
+      if (d) item.desc = d.innerText.trim();
+    });
+  });
+}
+
+// ─── RENDER ───────────────────────────────────────────────────────────────────
+function render() {
+  const content = document.getElementById('menu-content');
+  const nav = document.getElementById('category-nav');
+
+  // Nav pills
+  nav.innerHTML = '<button class="pill active" onclick="filterSection(\'all\', this)">All</button>';
+  menuData.forEach(s => {
+    nav.innerHTML += `<button class="pill" onclick="filterSection('${s.id}', this)">${s.icon} ${s.name}</button>`;
+  });
+
+  // Sections
+  content.innerHTML = '';
+  menuData.forEach((section, si) => {
+    const itemsHTML = section.items.map(item => itemCardHTML(item)).join('');
+    const sectionEl = document.createElement('div');
+    sectionEl.className = 'menu-section';
+    sectionEl.id = 'section-' + section.id;
+    sectionEl.setAttribute('data-section', section.id);
+    sectionEl.innerHTML = `
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-icon">${section.icon}</span>
+          <h2 class="section-name" contenteditable="false" spellcheck="false">${section.name}</h2>
+        </div>
+        <div class="section-actions">
+          <button class="btn btn-outline" style="display:none;font-size:11px;padding:6px 12px" onclick="addItem('${section.id}')" id="add-item-btn-${section.id}">＋ Add Item</button>
+          <button class="btn btn-danger" style="display:none" onclick="deleteSection('${section.id}')" id="del-sec-${section.id}">✕ Remove Section</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="grid-${section.id}">
+        ${itemsHTML}
+        <div class="add-item-card" onclick="addItem('${section.id}')">
+          <div style="font-size:22px">＋</div>
+          <div>Add Item</div>
+        </div>
+      </div>
+    `;
+    content.appendChild(sectionEl);
+  });
+
+  applyEditState();
+}
+
+function itemCardHTML(item) {
+  return `
+    <div class="item-card" id="card-${item.id}">
+      <div class="item-top">
+        <div class="item-name" contenteditable="false" spellcheck="false">${item.name}</div>
+        <div class="item-price">
+          <span class="price-symbol">₹</span>
+          <span class="price-value" contenteditable="false" spellcheck="false">${item.price}</span>
+        </div>
+      </div>
+      <div class="item-desc" contenteditable="false" spellcheck="false">${item.desc}</div>
+      <div class="item-footer">
+        <button class="btn btn-danger delete-item-btn" onclick="deleteItem('${item.id}')">✕ Remove</button>
+      </div>
+    </div>
+  `;
+}
+
+// ─── EDIT MODE ────────────────────────────────────────────────────────────────
+function toggleEdit() {
+  editMode = !editMode;
+  document.body.classList.toggle('edit-mode', editMode);
+  const btn = document.getElementById('toggle-edit');
+  btn.textContent = editMode ? '✎ Editing…' : '✎ Edit Menu';
+  applyEditState();
+  if (!editMode) saveMenu();
+}
+
+function applyEditState() {
+  document.querySelectorAll('[contenteditable]').forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+  });
+  document.querySelectorAll('[id^="add-item-btn-"]').forEach(el => {
+    el.style.display = editMode ? 'inline-flex' : 'none';
+  });
+  document.querySelectorAll('[id^="del-sec-"]').forEach(el => {
+    el.style.display = editMode ? 'inline-flex' : 'none';
+  });
+}
+
+// ─── MUTATIONS ────────────────────────────────────────────────────────────────
+function addItem(sectionId) {
+  syncFromDOM();
+  const section = menuData.find(s => s.id === sectionId);
+  if (!section) return;
+  const newItem = { id: uid(), name: 'New Item', price: '0', desc: 'Tap to edit description' };
+  section.items.push(newItem);
+  render();
+  applyEditState();
+  // Focus the new item name
+  const card = document.getElementById('card-' + newItem.id);
+  if (card) {
+    const nameEl = card.querySelector('.item-name');
+    if (nameEl) { nameEl.focus(); selectAll(nameEl); }
+  }
+}
+
+function deleteItem(itemId) {
+  syncFromDOM();
+  menuData.forEach(s => { s.items = s.items.filter(i => i.id !== itemId); });
+  render();
+  applyEditState();
+}
+
+function addSection() {
+  syncFromDOM();
+  const icons = ['🍽','🥗','🧁','🍹','🥪','🍜','🥙','🍱'];
+  const icon = icons[menuData.length % icons.length];
+  const newSec = { id: uid(), icon, name: 'New Section', items: [] };
+  menuData.push(newSec);
+  render();
+  applyEditState();
+  const el = document.getElementById('section-' + newSec.id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth' }); }
+  const nameEl = el?.querySelector('.section-name');
+  if (nameEl) { nameEl.focus(); selectAll(nameEl); }
+}
+
+function deleteSection(sectionId) {
+  if (!confirm('Remove this entire section and all its items?')) return;
+  syncFromDOM();
+  menuData = menuData.filter(s => s.id !== sectionId);
+  render();
+  applyEditState();
+}
+
+function selectAll(el) {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
+
+// ─── FILTER ───────────────────────────────────────────────────────────────────
+function filterSection(id, btn) {
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.menu-section').forEach(sec => {
+    sec.style.display = (id === 'all' || sec.getAttribute('data-section') === id) ? '' : 'none';
+  });
+}
+
+// ─── QR CODE ──────────────────────────────────────────────────────────────────
+let qrInstance = null;
+function openQR() {
+  const modal = document.getElementById('qr-modal');
+  modal.classList.add('open');
+  const container = document.getElementById('qr-container');
+  container.innerHTML = '';
+  const url = 'https://the-rooftop-cafe.netlify.app/';
+  document.getElementById('qr-url-label').textContent = url;
+  qrInstance = new QRCode(container, {
+    text: url,
+    width: 200,
+    height: 200,
+    colorDark: '#2b1a0e',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+}
+function closeQR() {
+  document.getElementById('qr-modal').classList.remove('open');
+}
+function downloadQR() {
+  const canvas = document.querySelector('#qr-container canvas');
+  if (!canvas) {
+    const img = document.querySelector('#qr-container img');
+    if (img) {
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'rooftop-cafe-qr.png';
+      a.click();
+    }
+    return;
+  }
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'rooftop-cafe-qr.png';
+  a.click();
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.style.cssText = `
+      position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+      background:var(--espresso);color:var(--cream);padding:11px 24px;border-radius:100px;
+      font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;
+      opacity:0;transition:all .3s;z-index:9999;pointer-events:none;white-space:nowrap;
+    `;
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  setTimeout(() => { t.style.opacity='0'; t.style.transform='translateX(-50%) translateY(20px)'; }, 2500);
+}
+
+// Close modal on overlay click
+document.getElementById('qr-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeQR();
+});
+
+// ─── LOGO ─────────────────────────────────────────────────────────────────────
+function handleLogoClick() {
+  if (editMode) document.getElementById('logo-input').click();
+}
+
+function handleLogoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    localStorage.setItem('rooftopCafeLogo', ev.target.result);
+    applyLogo(ev.target.result);
+    showToast('✓ Logo updated!');
+  };
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+function applyLogo(src) {
+  const img = document.getElementById('cafe-logo');
+  const placeholder = document.getElementById('logo-placeholder');
+  if (src) {
+    img.src = src;
+    img.style.display = 'block';
+    placeholder.style.display = 'none';
+  } else {
+    img.style.display = 'none';
+    placeholder.style.display = 'flex';
+  }
+}
+
+function loadLogo() {
+  const saved = localStorage.getItem('rooftopCafeLogo');
+  if (saved) applyLogo(saved);
+}
+
+// ─── OWNER AUTH ───────────────────────────────────────────────────────────────
+// Change this password to whatever you like:
+const OWNER_PASSWORD = 'rooftop2026';
+
+function openOwnerLogin() {
+  if (sessionStorage.getItem('ownerLoggedIn') === 'yes') return; // already in
+  const modal = document.getElementById('owner-login-modal');
+  modal.classList.add('open');
+  document.getElementById('owner-password-input').value = '';
+  document.getElementById('owner-login-error').style.display = 'none';
+  setTimeout(() => document.getElementById('owner-password-input').focus(), 100);
+}
+
+function closeOwnerLogin() {
+  document.getElementById('owner-login-modal').classList.remove('open');
+}
+
+function checkOwnerPassword() {
+  const input = document.getElementById('owner-password-input').value;
+  if (input === OWNER_PASSWORD) {
+    sessionStorage.setItem('ownerLoggedIn', 'yes');
+    closeOwnerLogin();
+    setOwnerUI(true);
+    showToast('✓ Owner mode unlocked');
+  } else {
+    document.getElementById('owner-login-error').style.display = 'block';
+    document.getElementById('owner-password-input').value = '';
+    document.getElementById('owner-password-input').focus();
+  }
+}
+
+function ownerLogout() {
+  sessionStorage.removeItem('ownerLoggedIn');
+  // Exit edit mode if active
+  if (editMode) {
+    editMode = false;
+    document.body.classList.remove('edit-mode');
+    applyEditState();
+  }
+  setOwnerUI(false);
+  showToast('Logged out — viewing as customer');
+}
+
+function setOwnerUI(isOwner) {
+  const controls = document.getElementById('owner-controls');
+  const logoutBtn = document.getElementById('owner-logout-btn');
+  const loginTrigger = document.getElementById('owner-login-trigger');
+  controls.style.display = isOwner ? 'flex' : 'none';
+  logoutBtn.style.display = isOwner ? 'inline' : 'none';
+  loginTrigger.style.display = isOwner ? 'none' : 'inline';
+}
+
+function checkOwnerSession() {
+  if (sessionStorage.getItem('ownerLoggedIn') === 'yes') {
+    setOwnerUI(true);
+  }
+}
+
+document.getElementById('owner-login-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeOwnerLogin();
+});
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadMenu();
+loadLogo();
+checkOwnerSession();
+</script>
+</body>
+</html>

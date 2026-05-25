@@ -1,0 +1,4 @@
+[[redirects]]
+  from = "/qr"
+  to = "/qr.html"
+  status = 200

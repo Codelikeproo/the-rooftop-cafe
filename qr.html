@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Roof Top Cafe — QR Code</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  :root {
+    --cream: #f9f4ec;
+    --warm-white: #fdfaf5;
+    --espresso: #2b1a0e;
+    --mocha: #5c3d2e;
+    --copper: #b87333;
+    --gold: #c9a84c;
+    --blush: #e8d5c4;
+    --muted: #8a7060;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--blush);
+    border-radius: 20px;
+    padding: 48px 40px 40px;
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    box-shadow: 0 12px 48px rgba(43,26,14,.12);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.6rem;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--espresso);
+    margin-bottom: 4px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .tagline {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .divider {
+    width: 50px;
+    height: 1px;
+    background: var(--gold);
+    margin: 0 auto 32px;
+    opacity: .6;
+  }
+
+  #qr-box {
+    display: inline-flex;
+    padding: 18px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--blush);
+    margin-bottom: 24px;
+    box-shadow: 0 4px 16px rgba(43,26,14,.06);
+  }
+
+  .scan-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--espresso);
+    letter-spacing: .5px;
+    margin-bottom: 6px;
+  }
+
+  .url-label {
+    font-size: 11px;
+    color: var(--muted);
+    word-break: break-all;
+    padding: 8px 14px;
+    background: var(--cream);
+    border-radius: 6px;
+    margin-bottom: 28px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .5px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: all .2s;
+  }
+
+  .btn-primary { background: var(--espresso); color: var(--cream); }
+  .btn-primary:hover { background: var(--mocha); }
+  .btn-outline { background: transparent; color: var(--espresso); border: 1.5px solid var(--espresso); }
+  .btn-outline:hover { background: var(--blush); }
+
+  .footer-note {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.6;
+    border-top: 1px solid var(--blush);
+    padding-top: 20px;
+  }
+
+  .footer-note strong { color: var(--espresso); font-weight: 500; }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .card { box-shadow: none; border: none; }
+    .actions, .footer-note a { display: none; }
+    .footer-note { border-top-color: #ddd; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="eyebrow">est. 2026 · Open Daily</div>
+  <h1>The Roof Top <em>Cafe</em></h1>
+  <p class="tagline">Sky-high flavours · Fresh & handcrafted</p>
+  <div class="divider"></div>
+
+  <div id="qr-box"></div>
+
+  <p class="scan-label">Scan to view our menu</p>
+  <div class="url-label" id="url-display"></div>
+
+  <div class="actions">
+    <button class="btn btn-primary" onclick="downloadQR()">⬇ Download PNG</button>
+    <button class="btn btn-outline" onclick="window.print()">🖨 Print</button>
+    <a class="btn btn-outline" href="/">View Menu</a>
+  </div>
+
+  <div class="footer-note">
+    Place this card on your tables — customers scan the QR code to<br>
+    instantly access the full menu on their phone.<br><br>
+    <strong>The Roof Top Cafe</strong> &nbsp;·&nbsp; All prices include taxes
+  </div>
+</div>
+
+<script>
+const MENU_URL = 'https://the-rooftop-cafe.netlify.app/';
+
+document.getElementById('url-display').textContent = MENU_URL;
+
+new QRCode(document.getElementById('qr-box'), {
+  text: MENU_URL,
+  width: 220,
+  height: 220,
+  colorDark: '#2b1a0e',
+  colorLight: '#ffffff',
+  correctLevel: QRCode.CorrectLevel.H
+});
+
+function downloadQR() {
+  const canvas = document.querySelector('#qr-box canvas');
+  if (canvas) {
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'rooftop-cafe-qr.png';
+    a.click();
+    return;
+  }
+  const img = document.querySelector('#qr-box img');
+  if (img) {
+    const a = document.createElement('a');
+    a.href = img.src;
+    a.download = 'rooftop-cafe-qr.png';
+    a.click();
+  }
+}
+</script>
+</body>
+</html>
